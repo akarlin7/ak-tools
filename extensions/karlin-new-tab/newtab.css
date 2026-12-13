@@ -1,0 +1,422 @@
+/* Palette: ember reds and a lightning violet, chosen to sit on a dark, stormy image. */
+:root {
+  --ember: #1c0a0e;   /* deepest shadow of the clouds; page background before the image paints */
+  --rose: #e6b8c0;    /* group names, quiet controls, secondary text */
+  --mist: #f7eff2;    /* link, event and note text */
+  --flash: #c9b6ff;   /* the lightning's violet: focus rings and "now" */
+  --veil: rgba(22, 7, 12, 0.38);
+  --col-h: min(78vh, 760px);  /* height of the notes panel; also sets the shared top line */
+
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --serif: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: var(--ember);
+  color: var(--mist);
+  font: 14px/1.4 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-y: auto;
+}
+
+/* The image is the hero. Scrims darken only where text sits: a soft pool
+   behind the links in the middle, and the right edge behind the weather. */
+.sky {
+  position: fixed;
+  inset: 0;
+  background: var(--ember) url("wallpaper.jpg") center 35% / cover no-repeat;
+}
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 13% 17% at 63% 21%,
+      rgba(18, 5, 9, 0.4) 0%,
+      rgba(18, 5, 9, 0) 100%),
+    radial-gradient(ellipse 30% 46% at 50% 42%,
+      rgba(18, 5, 9, 0.6) 0%,
+      rgba(18, 5, 9, 0.4) 55%,
+      rgba(18, 5, 9, 0) 100%),
+    linear-gradient(90deg,
+      rgba(18, 5, 9, 0.5) 0%,
+      rgba(18, 5, 9, 0.12) 22%,
+      rgba(18, 5, 9, 0) 34%,
+      rgba(18, 5, 9, 0) 66%,
+      rgba(18, 5, 9, 0.2) 78%,
+      rgba(18, 5, 9, 0.66) 100%);
+}
+
+.layout {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) 1fr minmax(260px, 340px);
+  align-items: start;
+  gap: 40px;
+  /* notes, links and weather share one top line */
+  padding: calc((100vh - var(--col-h)) / 2) clamp(28px, 4.5vw, 72px) 40px;
+}
+
+/* ---------- Links ---------- */
+
+.links { grid-column: 2; justify-self: center; }
+
+.groups {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(150px, max-content);
+  column-gap: 44px;
+  align-items: start;
+}
+.groups .col { display: flex; flex-direction: column; gap: 34px; }
+
+.group h2,
+.agenda h2 {
+  margin: 0 0 8px;
+  font: 400 17px/1.2 var(--serif);
+  color: var(--rose);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.group ul { list-style: none; margin: 0; padding: 0; }
+
+.group a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -8px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  color: var(--mist);
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+.group a:hover { background: rgba(255, 235, 240, 0.1); }
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+.icon.letter {
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ember);
+  background: var(--rose);
+  text-shadow: none;
+}
+
+.controls { display: flex; gap: 4px; margin: 26px 0 0 -6px; }
+
+/* ---------- Editors (shown in place of the links) ---------- */
+
+.editor { width: min(560px, 80vw); }
+.editor label,
+.editor legend {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--rose);
+  font-size: 13px;
+}
+.editor .hint {
+  margin: 0 0 10px;
+  max-width: 62ch;
+  color: var(--rose);
+  font-size: 13px;
+  line-height: 1.5;
+  text-shadow: var(--shadow);
+}
+.editor .hint strong { color: var(--mist); font-weight: 500; }
+.editor .error {
+  margin: 0 0 4px;
+  color: #ffd2d8;
+  font-size: 13px;
+  text-shadow: var(--shadow);
+}
+.editor em { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--mist); }
+
+.editor textarea,
+.editor input[type="search"] {
+  display: block;
+  width: 100%;
+  border: 1px solid rgba(255, 220, 230, 0.16);
+  border-radius: 6px;
+  background: rgba(18, 5, 9, 0.72);
+  color: var(--mist);
+}
+.editor textarea {
+  height: min(62vh, 600px);
+  padding: 14px 16px;
+  resize: vertical;
+  font: 13px/1.6 var(--mono);
+}
+.editor textarea.short { height: 9.5em; margin-bottom: 12px; }
+.editor input[type="search"] {
+  flex: 1;
+  padding: 7px 12px;
+  font: 14px/1.4 var(--sans);
+}
+.editor .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.editor label + .row { margin-top: 0; }
+.editor .push { margin-left: auto; }
+
+.results { list-style: none; margin: 10px 0 0; padding: 0; }
+.results .result {
+  display: block;
+  width: 100%;
+  margin: 0 -8px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--mist);
+  text-align: left;
+  text-shadow: var(--shadow);
+}
+.results .result:hover { background: rgba(255, 235, 240, 0.1); }
+
+.units { margin: 18px 0 0; padding: 0; border: 0; }
+.units label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 18px 0 0;
+  color: var(--mist);
+  font-size: 14px;
+  text-shadow: var(--shadow);
+}
+.units input { accent-color: var(--flash); margin: 0; }
+
+/* ---------- Right column: weather, the week, today's events ---------- */
+
+.today {
+  grid-column: 3;
+  height: var(--col-h);
+  display: flex;
+  flex-direction: column;
+  text-shadow: var(--shadow);
+}
+.today > .weather, .today > .forecast { flex: none; }
+
+.weather {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.weather .temp {
+  font: 300 50px/0.95 var(--serif);
+  letter-spacing: -0.02em;
+  min-width: 2ch;
+}
+.weather .wx-text { padding-top: 2px; min-width: 0; }
+.weather .place { color: var(--rose); font-size: 12px; margin-bottom: 1px; }
+.weather .cond { font-size: 15px; }
+.weather .outlook { color: var(--rose); font-size: 13px; margin-top: 1px; }
+.weather .stale { opacity: 0.8; }
+
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  text-align: center;
+}
+.forecast li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: default;
+}
+.forecast .fday { color: var(--rose); font-size: 12px; }
+.wx-icon {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.6));
+}
+.forecast .hi { font-size: 13px; font-variant-numeric: tabular-nums; }
+.forecast .lo { color: var(--rose); font-size: 12px; font-variant-numeric: tabular-nums; }
+.forecast .rain { min-height: 14px; color: var(--flash); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+/* The schedule fills the rest of the column and scrolls when the week is busy. */
+.agenda {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(230, 184, 192, 0.3) transparent;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+}
+.agenda .day + .day,
+.agenda .day + .agenda-note { margin-top: 20px; }
+.agenda h2 a { color: inherit; text-decoration: none; }
+.agenda h2 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.events { list-style: none; margin: 0; padding: 0; }
+.events li {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 8px;
+  padding: 3px 0;
+}
+.events .when {
+  color: var(--rose);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.events .what { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.events .now .when { color: var(--flash); }
+
+.agenda-note { margin: 2px 0 0; color: var(--rose); font-size: 13px; }
+.agenda-note.warn { margin-top: 8px; color: #ffd2d8; }
+.agenda .setup, .weather .setup { margin-left: -6px; font-size: 13px; }
+
+/* ---------- Left column: notes ---------- */
+
+.notes {
+  grid-column: 1;
+  height: var(--col-h);
+  display: flex;
+  flex-direction: column;
+  background: var(--veil);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 220, 230, 0.12);
+  border-radius: 6px;
+}
+.notes:focus-within { border-color: rgba(201, 182, 255, 0.4); }
+
+.notes textarea {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 20px 24px 10px;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--mist);
+  font: 16px/1.65 var(--serif);
+}
+.notes textarea::placeholder { color: rgba(230, 184, 192, 0.55); }
+
+.notes footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 4px 10px 8px 24px;
+  font-size: 12px;
+  color: rgba(230, 184, 192, 0.75);
+}
+
+/* ---------- Buttons ---------- */
+
+button { font: inherit; cursor: pointer; }
+
+.quiet {
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--rose);
+  font-size: 12px;
+  opacity: 0.8;
+  text-shadow: var(--shadow);
+}
+.quiet:hover { opacity: 1; background: rgba(255, 235, 240, 0.1); }
+
+.solid {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--mist);
+  color: var(--ember);
+  font-size: 13px;
+  font-weight: 600;
+}
+.solid:hover { background: #fff; }
+
+a:focus-visible,
+button:focus-visible,
+.editor textarea:focus-visible,
+.editor input:focus-visible {
+  outline: 2px solid var(--flash);
+  outline-offset: 2px;
+}
+
+/* ---------- Big monitors: a little larger ---------- */
+
+@media (min-width: 1900px) {
+  body { font-size: 15.5px; }
+  .group h2, .agenda h2 { font-size: 19px; }
+  .group a { padding: 6px 8px; }
+  .icon { width: 18px; height: 18px; }
+  .layout { grid-template-columns: minmax(300px, 420px) 1fr minmax(300px, 420px); }
+  .weather .temp { font-size: 58px; }
+  .wx-icon { width: 26px; height: 26px; }
+  .forecast .fday, .forecast .lo { font-size: 13px; }
+  .forecast .hi { font-size: 14px; }
+  .weather .cond { font-size: 16.5px; }
+  .events .when { font-size: 14px; }
+  .notes textarea { font-size: 17px; }
+}
+
+/* ---------- Smaller laptop screens: tighten the gaps so three columns of links fit ---------- */
+
+@media (max-width: 1400px) {
+  .layout { gap: 28px; grid-template-columns: minmax(240px, 320px) 1fr minmax(260px, 320px); }
+  .groups { column-gap: 30px; }
+  .groups { grid-auto-columns: minmax(140px, max-content); }
+}
+
+/* ---------- Short windows: keep the notes usable ---------- */
+
+@media (max-height: 640px) and (min-width: 1121px) {
+  .notes, .today { height: max(var(--col-h), 420px); }
+}
+
+/* ---------- Narrow windows: links, then today, then notes, one below another ---------- */
+
+@media (max-width: 1120px) {
+  .sky::after { background: rgba(18, 5, 9, 0.6); }
+  .layout {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 44px;
+    padding: 48px clamp(28px, 4.5vw, 72px);
+  }
+  .links { grid-column: 1; grid-row: 1; justify-self: start; }
+  .today { grid-column: 1; grid-row: 2; max-width: 520px; height: auto; }
+  .agenda { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .notes { grid-column: 1; grid-row: 3; height: 50vh; max-width: 640px; }
+}
+
+@media (max-width: 640px) {
+  .groups { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(130px, 1fr)); column-gap: 24px; row-gap: 34px; }
+}

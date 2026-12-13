@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <main class="layout">
+    <section class="notes" aria-label="Notes">
+      <textarea id="notes" placeholder="Notes" spellcheck="true" aria-label="Notes"></textarea>
+      <footer>
+        <span id="status" role="status"></span>
+        <button type="button" class="quiet" id="download">Download as text</button>
+      </footer>
+    </section>
+
+    <nav class="links" aria-label="Links">
+      <div class="groups" id="groups"></div>
+
+      <form class="editor" id="links-editor" hidden>
+        <label for="links-text">One link per line as <em>Name | address</em>. Start a group with <em>#</em>. A line of <em>---</em> starts the next column.</label>
+        <textarea id="links-text" spellcheck="false" autocomplete="off"></textarea>
+        <div class="row">
+          <button type="submit" class="solid">Save links</button>
+          <button type="button" class="quiet" data-close>Cancel</button>
+          <button type="button" class="quiet push" id="links-defaults">Restore defaults</button>
+        </div>
+      </form>
+
+      <form class="editor" id="cal-editor" hidden>
+        <p class="hint">Paste the secret address of each Google Calendar you want to see, one per line.</p>
+        <p class="hint">To find it in Google Calendar: under <strong>My calendars</strong>, hover over a calendar and click its three-dot menu, then <strong>Settings and sharing</strong>. In <strong>Integrate calendar</strong>, copy the <strong>Secret address in iCal format</strong>.</p>
+        <textarea id="cal-text" class="short" spellcheck="false" autocomplete="off" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics"></textarea>
+        <p class="hint">Anyone with a secret address can see that calendar, so it’s kept in your Chrome and used only to fetch your events.</p>
+        <p class="error" id="cal-error" role="alert" hidden></p>
+        <div class="row">
+          <button type="submit" class="solid">Save calendars</button>
+          <button type="button" class="quiet" data-close>Cancel</button>
+        </div>
+      </form>
+
+      <form class="editor" id="wx-editor" hidden>
+        <label for="wx-city">Weather location</label>
+        <div class="row">
+          <input id="wx-city" type="search" autocomplete="off" placeholder="City name">
+          <button type="submit" class="solid">Find</button>
+        </div>
+        <p class="hint" id="wx-current"></p>
+        <ul class="results" id="wx-results"></ul>
+        <fieldset class="units">
+          <legend>Temperature</legend>
+          <label><input type="radio" name="unit" value="celsius"> Celsius</label>
+          <label><input type="radio" name="unit" value="fahrenheit"> Fahrenheit</label>
+        </fieldset>
+        <div class="row">
+          <button type="button" class="quiet" data-close>Done</button>
+        </div>
+      </form>
+
+      <div class="controls" id="controls">
+        <button type="button" class="quiet" data-open="links-editor">Edit links</button>
+        <button type="button" class="quiet" data-open="cal-editor">Calendars</button>
+        <button type="button" class="quiet" data-open="wx-editor">Weather</button>
+      </div>
+    </nav>
+
+    <aside class="today" aria-label="Today">
+      <div class="weather" id="weather"></div>
+      <ol class="forecast" id="forecast" aria-label="Next 7 days" hidden></ol>
+      <div class="agenda" id="agenda"></div>
+
+
+    </aside>
+  </main>
+
+  <script type="module" src="newtab.js"></script>
+</body>
+</html>

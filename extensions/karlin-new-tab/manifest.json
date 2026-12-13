@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Karlin New Tab",
+  "version": "1.4.0",
+  "description": "A quiet new tab: notes, your links, the weather, the week's forecast and your calendar schedule.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["storage", "favicon"],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

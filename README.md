@@ -16,6 +16,7 @@ Install [Tampermonkey](https://www.tampermonkey.net/) first, then follow the ins
 | Tool | What it does | Version | Install |
 | --- | --- | --- | --- |
 | [Karlin New Tab](extensions/karlin-new-tab/) | Replaces the new tab page with your links, a notes pad, the weather, a 7-day forecast and your calendar for the week. | [1.4.0](extensions/karlin-new-tab/CHANGELOG.md) | [Load unpacked](extensions/karlin-new-tab/#install) |
+| [Chrome TMP](extensions/chrome-tmp/) | Queues bookmarks from TMP for a Notion filing task and moves confirmed links to Processed. | [1.1.0](extensions/chrome-tmp/CHANGELOG.md) | [Load unpacked](extensions/chrome-tmp/#install) |
 
 These aren't in the Chrome Web Store. Download the repository and load the extension's folder in Developer mode, as each tool's instructions explain.
 

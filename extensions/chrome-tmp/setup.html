@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chrome TMP · Setup</title>
+  <link rel="stylesheet" href="setup.css">
+  <script type="module" src="setup.mjs"></script>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="32" height="38" viewBox="0 0 32 38" aria-hidden="true"><path d="M3 3h26v32L16 26 3 35Z" fill="currentColor"/><path d="m10 14 4 4 8-9" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Chrome TMP</span>
+  </header>
+  <h1 id="title">Connect your bookmarks</h1>
+  <p>Save web links in <b>Bookmarks Bar → TMP</b>. Chrome queues them in a private folder. Your separate filing task saves them to Notion, then Chrome moves confirmed bookmarks to <b>Processed</b>.</p>
+  <section>
+    <div class="caption" id="state">Checking Chrome…</div>
+    <div id="source" hidden>
+      <label for="choice">Choose the TMP folder to use</label>
+      <select id="choice"></select>
+    </div>
+    <p id="info" aria-live="polite"></p>
+    <p id="alert" role="alert" hidden></p>
+    <div class="buttons">
+      <button type="button" id="start" hidden>Start sync</button>
+      <button type="button" id="refresh" hidden>Sync now</button>
+      <button type="button" id="connect" disabled>Choose sync folder</button>
+      <button type="button" id="stop" class="quiet" hidden>Disconnect</button>
+    </div>
+  </section>
+  <aside>
+    <h2>Use a dedicated private folder</h2>
+    <p>Choose an empty folder in Google Drive for desktop, or reconnect a folder that contains pending.json and filed.json. Grant read and write access. Never choose a public or shared folder.</p>
+    <h2>Set up the filing task separately</h2>
+    <p>Follow AUTOMATION.md from the extension folder. Until you set up a task, bookmarks wait in TMP. Keep Chrome and file sync running to exchange changes.</p>
+    <details>
+      <summary>Sync and privacy</summary>
+      <p>Only save links you want filed. The queue includes URLs, titles, save times and matching keys. Leave private invitations, login links and sensitive searches outside TMP. Filters cannot catch everything.</p>
+      <p>Chrome grants broad bookmark access. Only direct web bookmarks inside the selected TMP folder enter the queue. The extension never deletes bookmarks and has no website permissions.</p>
+      <p>The extension checks for changes after edits and about every five minutes while Chrome is open. A number on the icon shows waiting links. An exclamation mark means a link was skipped or sync needs attention.</p>
+      <p>Disconnecting stops this browser from syncing. It leaves existing files and queued links in place. Pause the filing task separately. To keep a processed link handy, move it to any folder other than TMP.</p>
+    </details>
+  </aside>
+</main>
+</body>
+</html>

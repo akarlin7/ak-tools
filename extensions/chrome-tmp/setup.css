@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f7f7f2;
+  --panel: #fff;
+  --ink: #1a2b29;
+  --accent: #176152;
+  --line: #d7dfda;
+  --muted: #4e615d;
+  --warning: #a33915;
+}
+
+@media(prefers-color-scheme:dark) {
+  :root {
+    --paper: #111a19;
+    --panel: #192623;
+    --ink: #eff5ee;
+    --accent: #90d6bd;
+    --line: #34443f;
+    --muted: #b4c8bf;
+    --warning: #ffb393;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+main {
+  width: min(100% - 44px,660px);
+  margin: 7vh auto;
+}
+
+header,.buttons {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+header {
+  color: var(--accent);
+  font-weight: 680;
+  letter-spacing: -.02em;
+}
+
+h1 {
+  font: normal clamp(2.25rem,5vw,3.5rem)/1.04 Georgia,serif;
+  letter-spacing: -.044em;
+  margin: 32px 0 15px;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+p {
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 30px 0;
+}
+
+.caption {
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  font-weight: 680;
+  margin-bottom: 9px;
+}
+
+button,select {
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 11px 17px;
+  border-radius: 10px;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+select {
+  display: block;
+  width: 100%;
+  margin: 10px 0 18px;
+}
+
+button {
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--paper);
+  border: 0;
+}
+
+button.quiet {
+  background: none;
+  color: var(--accent);
+  padding-inline: 8px;
+}
+
+button:hover {
+  filter: brightness(1.13);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#alert {
+  color: var(--warning);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+aside {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+[hidden] {
+  display: none!important;
+}

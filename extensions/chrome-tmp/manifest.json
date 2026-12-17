@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Chrome TMP",
+  "version": "1.1.0",
+  "minimum_chrome_version": "134",
+  "description": "Queue links from the TMP bookmark folder for a Notion filing task. Move confirmed bookmarks to Processed.",
+  "permissions": [
+    "bookmarks",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Chrome TMP \u00b7 Settings and sync"
+  },
+  "options_page": "setup.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; frame-src 'none'"
+  }
+}

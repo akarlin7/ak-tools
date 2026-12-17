@@ -1,0 +1,6 @@
+# Keep local sync state and Chrome exports out of source control.
+pending*.json
+filed*.json
+bookmarks*.html
+*.crswap
+.DS_Store
